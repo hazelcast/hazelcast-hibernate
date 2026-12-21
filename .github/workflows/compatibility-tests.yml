@@ -21,7 +21,7 @@ jobs:
       lowest-jdk: ${{ steps.jdks.outputs.lowest-jdk }}
     steps:
       - id: get-maintenance-hazelcast-versions
-        uses: hazelcast/hazelcast/.github/actions/get-supported-maintenance-versions@master
+        uses: hazelcast/mono-actions/get-supported-maintenance-versions@main
       - id: hazelcast-versions
         run: |
           echo "hazelcast-versions=$(jq --compact-output 'map(. | tostring + ".0")' <<< '${{ steps.get-maintenance-hazelcast-versions.outputs.versions }}')" >> ${GITHUB_OUTPUT}
